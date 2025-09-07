@@ -1,0 +1,32 @@
+{% extends 'master/base.html' %}
+{% block content %}
+{% load static %}
+
+<div class="container">
+  <h1 class="text-white mb-4">Contact Me</h1>
+  
+  <form method="POST" class="row g-3">
+    {% csrf_token %}
+    
+    {% for field in form %}
+      <div class="col-md-6">
+        <div class="form-floating mb-3">
+          {{ field }}
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {% if field.errors %}
+            <div class="error-text mt-1">
+              {{ field.errors|striptags }}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+    
+    <div class="col-12">
+      <button type="submit" class="btn btn-gradient w-100 py-2 fw-bold">
+        <i class="bi bi-send me-2"></i> Send Message
+      </button>
+    </div>
+  </form>
+</div>
+{% endblock content %}

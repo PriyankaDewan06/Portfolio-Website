@@ -1,0 +1,22 @@
+ {% block title %}
+  <title>View User Profile</title>
+{% endblock title %}
+{% include "master/base.html" %}
+{% block content %}
+ 
+
+  <div class="profile-card">
+    <!-- Edit Profile Form -->
+    <form method="post" enctype="multipart/form-data" >
+      {% csrf_token %}
+        {{profile_form}}
+
+      <div class="d-flex justify-content-between mt-4">
+        <a href="{% url 'profile_view' %}" class="btn btn-light">Cancel</a>
+        <button type="submit" class="glass-btn">
+          <i class="bi bi-save me-2"></i>Save Changes
+        </button>
+      </div>
+    </form>
+  </div>
+  {% endblock content %}

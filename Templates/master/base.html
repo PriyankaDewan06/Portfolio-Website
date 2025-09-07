@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  {% block title %}{% endblock title %}
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons (for eye toggle, etc.) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --card-blur: 14px;
+      --card-bg: rgba(255, 255, 255, 0.15);
+      --card-border: rgba(255, 255, 255, 0.25);
+    }
+    body, html { height: 100%; }
+    body {
+      /* Modern gradient background */
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    .auth-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(var(--card-blur));
+      -webkit-backdrop-filter: blur(var(--card-blur));
+      border: 1px solid var(--card-border);
+      border-radius: 1.25rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      overflow: hidden;
+    }
+    .brand-badge {
+      background: rgba(255,255,255,0.15);
+      border-bottom: 1px dashed rgba(255,255,255,0.3);
+    }
+    .form-floating > .form-control::placeholder { color: transparent; }
+    .form-floating > label { color: rgba(255,255,255,0.8); }
+    .form-control, .form-select {
+      background-color: rgba(255,255,255,0.85);
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+    .form-control:focus {
+      border-color: rgba(37,117,252,0.5);
+      box-shadow: 0 0 0 .25rem rgba(37,117,252,.25);
+    }
+    .btn-gradient {
+      background: linear-gradient(135deg, #5b86e5 0%, #36d1dc 100%);
+      border: none;
+    }
+    .btn-gradient:hover { filter: brightness(0.95); }
+    .divider {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: .75rem;
+      color: rgba(255,255,255,0.85);
+    }
+    .divider::before, .divider::after {
+      content: "";
+      height: 1px;
+      background: rgba(255,255,255,0.35);
+    }
+    .text-soft { color: rgba(255,255,255,0.85); }
+    .error-text { color: #ffebee; background: rgba(220,53,69,.3); border-radius: .5rem; padding: .5rem .75rem; }
+    .input-with-icon {
+      position: relative;
+    }
+    .input-with-icon .toggle-eye {
+      position: absolute;
+      right: .75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: 0;
+      font-size: 1.1rem;
+      color: #6c757d;
+    }
+  </style>
+    <style>
+        #resume-table {
+            font-family: Arial, Helvetica, sans-serif;
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        #resume-table td, #resume-table th {
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+
+        #resume-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        #resume-table tr:hover {
+            background-color: #ddd;
+        }
+
+        #resume-table th {
+            padding-top: 12px;
+            padding-bottom: 12px;
+            text-align: left;
+            background-color: #04AA6D;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    {% block content %}{% endblock %}
+
+  <!-- Bootstrap JS -->
+  
+     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Client-side Bootstrap validation
+    (function () {
+      'use strict';
+      const forms = document.querySelectorAll('form');
+      Array.from(forms).forEach(function (form) {
+        form.addEventListener('submit', function (event) {
+          if (!form.checkValidity()) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+          form.classList.add('was-validated');
+        }, false);
+      });
+    })();
+
+    // Password visibility toggles
+    document.querySelectorAll('.toggle-eye').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const input = document.querySelector(btn.getAttribute('data-target'));
+        const icon = btn.querySelector('i');
+        if (input.type === 'password') {
+          input.type = 'text';
+          icon.classList.remove('bi-eye');
+          icon.classList.add('bi-eye-slash');
+        } else {
+          input.type = 'password';
+          icon.classList.remove('bi-eye-slash');
+          icon.classList.add('bi-eye');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

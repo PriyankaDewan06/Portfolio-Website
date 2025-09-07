@@ -1,0 +1,104 @@
+{% block title %}
+  <title>View User Profile</title>
+{% endblock title %}
+{% include "master/base.html" %}
+{% block content %}
+
+  <style>
+    body, html { height: 100%; }
+    body {
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+      color: #fff;
+    }
+    .profile-card {
+      max-width: 600px;
+      width: 100%;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 1.5rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      padding: 2rem;
+      text-align: center;
+    }
+    .profile-avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 3rem;
+      color: #fff;
+      margin: 0 auto 1rem auto;
+      overflow: hidden;
+    }
+    .profile-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+    .profile-info {
+      text-align: left;
+      margin-top: 1.5rem;
+    }
+    .profile-info h6 {
+      font-weight: bold;
+      margin-bottom: .25rem;
+      color: #e3e3e3;
+    }
+    .glass-btn {
+      background: linear-gradient(135deg, #5b86e5 0%, #36d1dc 100%);
+      border: none;
+      border-radius: .75rem;
+      color: #fff;
+      padding: .75rem 1.25rem;
+      font-weight: 500;
+      transition: all .2s ease;
+    }
+    .glass-btn:hover {
+      filter: brightness(0.9);
+    }
+  </style>
+  <div class="profile-card text-center">
+    <div class="profile-avatar">
+      {% if request.user.profile_user.Profile_Image %}
+        <img src="{{ request.user.profile_user.Profile_Image.url }}" alt="Profile Picture">
+      {% else %}
+        <i class="bi bi-person-circle"></i>
+      {% endif %}
+    </div>
+    <h3 class="fw-bold mb-4">{{ request.user.profile_user.Name }}</h3>
+
+    <div class="text-start">
+      <p><span class="info-label"><i class="bi bi-envelope me-2"></i>Email:</span> 
+         <span class="info-value">{{ request.user.profile_user.Email }}</span></p>
+
+      <p><span class="info-label"><i class="bi bi-telephone me-2"></i>Phone:</span> 
+         <span class="info-value">{{ request.user.profile_user.Phone }}</span></p>
+
+      <p><span class="info-label"><i class="bi bi-gender-ambiguous me-2"></i>Gender:</span> 
+         <span class="info-value">{{ request.user.profile_user.Gender }}</span></p>
+
+      <p><span class="info-label"><i class="bi bi-geo-alt me-2"></i>Address:</span> 
+         <span class="info-value">{{ request.user.profile_user.Address }}</span></p>
+    </div>
+
+    <div class="mt-4 d-flex justify-content-center gap-3">
+      <a href="{% url 'profile_update' %}" class="glass-btn"><i class="bi bi-pencil-square me-1"></i>Edit Profile</a>
+      <a href="{% url 'dashboard' %}" class="btn btn-light"><i class="bi bi-arrow-left me-1"></i>Back</a>
+    </div>
+  </div>
+
+
+
+   
+
+{% endblock content %}

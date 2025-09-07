@@ -1,0 +1,69 @@
+{% include "master/base.html" %}
+{% block content %}
+ <style>
+    body, html { height: 100%; }
+    body {
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      min-height: 100vh;
+      display: flex;
+    }
+    .sidebar {
+      width: 250px;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-right: 1px solid rgba(255,255,255,0.25);
+      padding: 1.5rem 1rem;
+      color: #fff;
+    }
+    .sidebar .nav-link {
+      color: rgba(255,255,255,0.9);
+      margin-bottom: .5rem;
+      border-radius: .75rem;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      transition: all 0.2s ease;
+    }
+    .sidebar .nav-link:hover,
+    .sidebar .nav-link.active {
+      background: rgba(255,255,255,0.25);
+      color: #fff;
+    }
+    .content {
+      flex-grow: 1;
+      padding: 2rem;
+      color: #fff;
+    }
+    .glass-card {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 1rem;
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 1.5rem;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+      color: #fff;
+    }
+    .card-title { color: #fff; }
+  </style>
+  <!-- Sidebar -->
+  <div class="sidebar d-flex flex-column">
+    <h4 class="fw-bold mb-4"><i class="bi bi-speedometer2 me-2"></i>Dashboard</h4>
+    <nav class="nav flex-column">
+      <a href="{% url 'home' %}" class="nav-link active"><i class="bi bi-house-door"></i> Home</a>
+      <a href="{% url 'addResumeField' %}" class="nav-link"><i class="bi bi-list-task"></i>Add Resume</a>
+      <a href="{% url 'viewResumeList' %}" class="nav-link"><i class="bi bi-list-task"></i>Resume Detail</a>
+         <a href="{% url 'contact' %}" class="nav-link"><i class="bi bi-list-task"></i>Contact</a>
+      {% comment %} <a href="{% url 'profile_view' %}" class="nav-link"><i class="bi bi-person"></i> Profile</a> {% endcomment %}
+     <a href="{% url 'logout_view' %}" class="nav-link text-danger"><i class="bi bi-box-arrow-right"></i> Logout</a>
+   
+    </nav>
+  </div>
+
+  <!-- Main content -->
+  <div class="content">
+    <h2 class="fw-bold mb-4">Welcome, {{ user.username }} 👋</h2>
+
+  </div>
+{% endblock content %}

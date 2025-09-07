@@ -1,0 +1,49 @@
+
+{% extends 'master/base.html' %}
+
+{% block content %}
+  
+<!DOCTYPE html>
+{% load static %}
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark  col-md-12">
+  <div class="container col-md-12">
+    <!-- Brand -->
+    <a class="navbar-brand fw-bold" href="#">
+      <i class="bi bi-speedometer2 me-2"></i> Dashboard
+    </a>
+
+   
+    <!-- Nav links -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a href="#" class="nav-link active"><i class="bi bi-house-door"></i> Home</a>
+        </li>
+        <li class="nav-item">
+          <a href="{% url 'addResumeField' %}" class="nav-link"><i class="bi bi-file-earmark-plus"></i> Add Resume</a>
+        </li>
+        <li class="nav-item">
+          <a href="{% url 'viewResumeList' %}" class="nav-link"><i class="bi bi-file-earmark-text"></i> Resume Detail</a>
+        </li>
+        <li class="nav-item">
+          <a href="{% url 'contact' %}" class="nav-link"><i class="bi bi-envelope"></i> Contact</a>
+        </li>
+        <li class="nav-item">
+          <a href="{% url 'logout_view' %}" class="nav-link text-danger"><i class="bi bi-box-arrow-right"></i> Logout</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+    <div class="container">
+        <h1>Add Your Resume</h1>
+        <form class="form-floating" action=" {% url 'addResumeField' %} " method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+
+{% endblock content %}
+  
